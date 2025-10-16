@@ -1,0 +1,107 @@
+import numpy as np
+
+# ========================================
+# Apokalypsis Propaganda Detector (Standalone Version)
+# ========================================
+
+class PropagandaDetector:
+    """
+    Core propaganda and influence detection module.
+    
+    Metrics:
+    - NCD: Narrative-Coherence Divergence
+    - PMA: Profit-Motive Alignment
+    - IIS: Industry Influence Signal
+    - SLC: Source-Lobby Correlation
+    - CAI: Charity/NGO Attachment Index
+    - FTE: Funding Transparency Evaluation
+    - NGOF: NGO Flag Trigger (based on CAI & FTE)
+    """
+
+    def __init__(self):
+        pass
+
+    # ---------- Narrative & Financial Influence ---------- #
+
+    def narrative_coherence_divergence(self, C_current, C_prior):
+        """
+        Measures how much the speaker’s messaging has shifted.
+        High divergence may suggest a narrative realignment or external influence.
+        """
+        return np.abs(C_current - C_prior)
+
+    def profit_motive_alignment(self, sponsor_levels, relevance_scores, benefit_scores):
+        """
+        Evaluates how well the message aligns with sponsor or donor interests.
+        """
+        sponsor_levels = np.array(sponsor_levels)
+        relevance_scores = np.array(relevance_scores)
+        benefit_scores = np.array(benefit_scores)
+        return np.sum(sponsor_levels * relevance_scores * benefit_scores)
+
+    def industry_influence_signal(self, event_multipliers, timing_alignment, agenda_intensity):
+        """
+        Detects patterns of alignment between industry timing and message amplification.
+        """
+        return np.sum(np.array(event_multipliers) * np.array(timing_alignment) * np.array(agenda_intensity))
+
+    def source_lobby_correlation(self, lobbying_intensity, media_mentions, viewpoint_diversity):
+        """
+        Examines correlation between media exposure and lobbying pressure.
+        """
+        return (lobbying_intensity * media_mentions) / (viewpoint_diversity + 1e-6)  # avoid div zero
+
+    # ---------- NGO / Charity Transparency ---------- #
+
+    def charity_attachment_index(self, ngo_connections):
+        """
+        CAI: Strength of connection between person and NGO/charity entities.
+        Input: list of values between 0–1 for each connection.
+        Returns average index (0 = no ties, 1 = strong ties).
+        """
+        return np.mean(ngo_connections) if ngo_connections else 0.0
+
+    def funding_transparency_evaluation(self, transparency_scores):
+        """
+        FTE: Measures transparency of all affiliated NGOs’ funding.
+        Input: list of transparency ratings (0 = opaque, 1 = fully transparent).
+        Returns mean score.
+        """
+        return np.mean(transparency_scores) if transparency_scores else 1.0
+
+    def ngo_flag_trigger(self, CAI, FTE, threshold=0.4):
+        """
+        Flags possible influence if NGO attachment is strong and transparency is weak.
+        Returns True if potential conflict of interest is detected.
+        """
+        ngo_risk = CAI * (1 - FTE)
+        flag = ngo_risk >= threshold
+        return flag, ngo_risk
+
+
+# ========================================
+# Example Usage
+# ========================================
+
+if __name__ == "__main__":
+    detector = PropagandaDetector()
+
+    # Example input data
+    NCD = detector.narrative_coherence_divergence(0.7, 0.9)
+    PMA = detector.profit_motive_alignment([0.8, 0.5], [1.0, 0.7], [0.9, 0.6])
+    IIS = detector.industry_influence_signal([1.0, 0.5], [0.9, 0.8], [0.7, 0.6])
+    SLC = detector.source_lobby_correlation(0.8, 1.0, 0.5)
+    CAI = detector.charity_attachment_index([0.9, 0.7])        # strong NGO ties
+    FTE = detector.funding_transparency_evaluation([0.4, 0.6]) # moderate transparency
+    NGO_flag, NGO_risk = detector.ngo_flag_trigger(CAI, FTE, threshold=0.3)
+
+    print("========= PROPAGANDA DETECTION REPORT =========")
+    print(f"Narrative Coherence Divergence (NCD): {NCD:.3f}")
+    print(f"Profit Motive Alignment (PMA): {PMA:.3f}")
+    print(f"Industry Influence Signal (IIS): {IIS:.3f}")
+    print(f"Source-Lobby Correlation (SLC): {SLC:.3f}")
+    print(f"Charity Attachment Index (CAI): {CAI:.3f}")
+    print(f"Funding Transparency Evaluation (FTE): {FTE:.3f}")
+    print(f"NGO Risk Factor: {NGO_risk:.3f}")
+    print(f"NGO Influence Flag: {'⚠️  YES' if NGO_flag else '✅  NO'}")
+    print("===============================================")
